@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ski Aftelkalender ❄️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(#7ec8ff, #e9f7ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .calendar {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      z-index: 2;
+    }
+    h1 { margin: 0 0 4px 0; }
+    .date { color: #555; }
+    .countdown { font-weight: bold; margin: 8px 0 12px; }
+    .animation img {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+    .caption { font-size: 1.05rem; margin-bottom: 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day {
+      padding: 8px 0;
+      border-radius: 8px;
+      background: #f2f7fb;
+      font-size: 0.75rem;
+    }
+    .day.active { background: #7ec8ff; color: white; font-weight: bold; }
+    .day.done { opacity: 0.35; }
+
+    /* sneeuw */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="calendar">
+    <h1>❄️ Ski Aftelkalender</h1>
+    <div class="date" id="date"></div>
+    <div class="countdown" id="countdown"></div>
+
+    <div class="animation">
+      <img id="anim" src="" alt="ski animatie" onerror="this.style.display='none'; document.getElementById('fallback').style.display='block';">
+      <div id="fallback" style="display:none;font-size:3rem;">🎿❄️</div>
+    </div>
+    <div class="caption" id="caption"></div>
+
+    <div class="month">
+      <h2>📅 Overzicht</h2>
+      <div class="grid" id="calendarGrid"></div>
+    </div>
+  </div>
+
+<script>
+const days = {
+  "2026-01-20": { type: "ski", text: "Skiër glijdt de piste af" },
+  "2026-01-21": { type: "lift", text: "Skilift omhoog" },
+  "2026-01-22": { type: "snow", text: "Verse sneeuw" },
+  "2026-01-23": { type: "jump", text: "Sprong in slow motion" },
+  "2026-01-24": { type: "slalom", text: "Slalom skiën" },
+  "2026-01-25": { type: "fall", text: "Valpartij (cartoon)" },
+  "2026-01-26": { type: "mountain", text: "Bergen bij zonsopgang" },
+  "2026-01-27": { type: "board", text: "Snowboard trick" },
+  "2026-01-28": { type: "hut", text: "Warme berghut" },
+  "2026-01-29": { type: "goggles", text: "Skibril reflectie" },
+  "2026-01-30": { type: "storm", text: "Sneeuwstorm" },
+  "2026-01-31": { type: "apres", text: "Après-ski" },
+  "2026-02-01": { type: "beer", text: "🍺 Après-ski bier" },
+  "2026-02-02": { type: "beer", text: "🍺 Bier na het skiën" },
+  "2026-02-03": { type: "beer", text: "🍺 Laatste rondje" },
+  "2026-02-04": { type: "beer", text: "🍺 Bijna vakantie" },
+  "2026-02-05": { type: "beer", text: "🍺 Finale: proost!" }
+};
+
+const today = new Date();
+const key = today.toISOString().split('T')[0];
+
+const dateEl = document.getElementById('date');
+const animEl = document.getElementById('anim');
+const captionEl = document.getElementById('caption');
+
+dateEl.innerText = today.toLocaleDateString('nl-NL', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+if (days[key]) {
+  animEl.src = days[key].img;
+  captionEl.innerText = days[key].text;
+} else {
+  animEl.src = "https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif";
+  captionEl.innerText = "De aftelkalender loopt van 20 jan t/m 5 feb";
+}
+
+// Kalender-overzicht
+const start = new Date('2026-01-20');
+const end = new Date('2026-02-05');
+const grid = document.getElementById('calendarGrid');
+
+for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+  const div = document.createElement('div');
+  div.className = 'day';
+  div.innerText = d.getDate();
+
+  if (d.toDateString() === today.toDateString()) {
+    div.classList.add('active');
+  } else if (d < today) {
+    div.classList.add('done');
+  }
+
+  grid.appendChild(div);
+}
+</script>
+</body>
+</html>
